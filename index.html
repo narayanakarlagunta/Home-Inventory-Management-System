@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F1F17" />
+  <meta name="description" content="A clean home inventory dashboard to track household items, categories, quantities, purchase dates and availability." />
+  <title>Hearth & Home — Inventory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Hearth and Home home">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="m3 10.8 9-7 9 7v9.1a1.1 1.1 0 0 1-1.1 1.1H4.1A1.1 1.1 0 0 1 3 19.9v-9.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 21v-7h6v7M2 11l10-8 10 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span><strong>hearth<span>&</span>home</strong><small>HOME INVENTORY</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-link" href="#inventory"><span class="nav-icon">▤</span> All items <span class="nav-count">24</span></a>
+        <a class="nav-link" href="#categories"><span class="nav-icon">◫</span> Categories</a>
+        <a class="nav-link" href="#activity"><span class="nav-icon">◷</span> Activity log</a>
+      </nav>
+      <div class="side-label category-label">YOUR CATEGORIES</div>
+      <div class="side-categories" id="sideCategories"></div>
+      <div class="sidebar-bottom">
+        <div class="home-card">
+          <div class="home-card-icon">⌂</div>
+          <div><strong>My sweet home</strong><span>Personal inventory</span></div>
+          <span class="online-dot"></span>
+        </div>
+        <div class="profile"><div class="avatar">PV</div><div class="profile-info"><strong>Pardhiva Vyas</strong><span>Home owner</span></div><span class="profile-more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b>Overview</b></div>
+        <div class="top-actions"><div class="date-pill"><span>◷</span> Saturday, 28 November 2026</div><button class="icon-button" aria-label="Notifications">♧<i></i></button><div class="top-avatar">PV</div></div>
+      </header>
+
+      <section class="page-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR HOME, IN GOOD ORDER</div><h1>Home inventory</h1><p>A little more organised, a little less to worry about.</p></div>
+        <button class="export-btn" id="exportBtn"><span>↓</span> Export inventory</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Inventory summary">
+        <article class="stat-card stat-primary"><div class="stat-top"><span>Total items</span><span class="stat-icon">▤</span></div><div class="stat-number">248</div><div class="stat-foot"><span class="trend-up">↗ 8.4%</span><span>vs. last month</span></div><div class="stat-decoration decor-one"></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Categories</span><span class="stat-icon pale">◫</span></div><div class="stat-number">08</div><div class="stat-foot"><span class="muted-dot"></span><span>Across your home</span></div><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Low stock items</span><span class="stat-icon warning">!</span></div><div class="stat-number">06</div><div class="stat-foot"><span class="warning-text">Needs attention</span><span>· Restock soon</span></div><div class="stat-progress"><span></span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Estimated value</span><span class="stat-icon pale">₹</span></div><div class="stat-number value-number">₹ 1,84,650</div><div class="stat-foot"><span class="muted-dot"></span><span>Total purchase value</span></div><div class="value-spark"><svg viewBox="0 0 150 34" preserveAspectRatio="none"><path d="M0 27 C12 25 15 17 27 21 S42 26 53 15 69 19 78 12 95 20 107 9 125 14 150 2" fill="none" stroke="#6B7F67" stroke-width="2.5" stroke-linecap="round"/></svg></div></article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel inventory-panel" id="inventory">
+          <div class="panel-heading"><div><div class="section-kicker">KEEPING TRACK</div><h2>Recently added items</h2><p>Your household essentials, all in one place.</p></div><button class="text-link" id="viewAllBtn">View all items <span>→</span></button></div>
+          <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search items, brands..." aria-label="Search inventory"/><kbd>⌘ K</kbd></label><div class="filter-wrap"><select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option></select><select id="statusFilter" aria-label="Filter by availability"><option value="all">All status</option><option value="In stock">In stock</option><option value="Low stock">Low stock</option><option value="Out of stock">Out of stock</option></select></div></div>
+          <div class="table-wrap"><table><thead><tr><th>ITEM DETAILS</th><th>CATEGORY</th><th>QUANTITY</th><th>PURCHASED</th><th>AVAILABILITY</th><th></th></tr></thead><tbody id="inventoryBody"></tbody></table></div>
+          <div class="table-footer"><span id="resultCount">Showing 6 of 24 items</span><div class="pagination"><button disabled aria-label="Previous page">‹</button><button class="page-current">1</button><button id="pageTwo">2</button><button id="nextPage" aria-label="Next page">›</button></div></div>
+        </div>
+        <div class="right-column">
+          <section class="panel category-panel" id="categories"><div class="panel-heading compact"><div><div class="section-kicker">AT A GLANCE</div><h2>By category</h2></div><button class="dots-btn" aria-label="More options">···</button></div><div class="category-list" id="categoryList"></div><div class="category-total"><span>Items across your home</span><strong>248 <small>items</small></strong></div></section>
+          <section class="panel attention-panel"><div class="attention-head"><div class="attention-icon">!</div><div><h3>Needs your attention</h3><p>A few things are running low.</p></div></div><div class="attention-item"><span class="attention-product">🧴</span><div><strong>Dishwashing liquid</strong><small>Kitchen · 1 remaining</small></div><span class="low-tag">Low</span></div><div class="attention-item"><span class="attention-product">🧻</span><div><strong>Paper towels</strong><small>Cleaning · 2 remaining</small></div><span class="low-tag">Low</span></div><button class="attention-link" id="showLowStock">See all 6 low stock items <span>→</span></button></section>
+        </div>
+      </section>
+
+      <section class="panel activity-panel" id="activity"><div class="panel-heading compact"><div><div class="section-kicker">THE LATEST</div><h2>Recent activity</h2></div><span class="activity-date">LAST 7 DAYS</span></div><div class="activity-list"><div class="activity-row"><span class="activity-symbol green">＋</span><div><strong>New item added</strong><p>Philips air fryer <span>· Kitchen</span></p></div><time>Today, 10:42 AM</time></div><div class="activity-row"><span class="activity-symbol beige">↻</span><div><strong>Quantity updated</strong><p>Laundry detergent <span>· Cleaning</span></p></div><time>Yesterday, 6:18 PM</time></div><div class="activity-row"><span class="activity-symbol sage">✓</span><div><strong>Item marked as available</strong><p>First aid kit <span>· Health & care</span></p></div><time>26 Nov, 11:05 AM</time></div></div></section>
+      <footer class="footer"><span>© 2026 Hearth & Home</span><span>Made for a more organised home <b>✳</b></span></footer>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><div class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-icon" id="modalIcon">🪴</div><div class="section-kicker">ITEM DETAILS</div><h2 id="modalTitle">Item name</h2><p class="modal-subtitle" id="modalSubtitle"></p><div class="detail-grid" id="detailGrid"></div><div class="modal-note">This is a sample inventory record. The demonstration data is fixed and read-only.</div></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
